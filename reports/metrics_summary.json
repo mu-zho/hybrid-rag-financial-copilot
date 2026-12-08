@@ -1,0 +1,632 @@
+{
+  "data_quality": {
+    "pandera_schemas_passed": 3,
+    "sec_10k": {
+      "total_filings": 60,
+      "unique_tickers": 30,
+      "total_chunks": 10800,
+      "table_chunks": 6389,
+      "text_chunks": 4411,
+      "missing_table_headers": 0,
+      "total_tokens": 1311459,
+      "avg_tokens_per_chunk": 121.43,
+      "total_raw_html_mb": 275.82
+    },
+    "finqa": {
+      "total_chunks": 20363,
+      "table_chunks": 3770,
+      "text_chunks": 16593,
+      "missing_table_headers": 0,
+      "unique_pages": 679,
+      "total_tokens": 659210,
+      "dev_queries": 881,
+      "test_queries": 1140,
+      "overlapping_query_ids": 0,
+      "overlapping_doc_ids": 0,
+      "orphan_gold_queries": 0
+    },
+    "sec_xbrl_qa": {
+      "total_queries": 288,
+      "orphan_gold_queries": 0,
+      "by_query_type": {
+        "point_fact": 237,
+        "derived_ratio": 29,
+        "cross_filing_yoy": 22
+      }
+    },
+    "abstention_probes": {
+      "total_queries": 60
+    },
+    "sectors": [
+      {
+        "sector": "Consumer",
+        "companies": 5,
+        "filings": 10,
+        "chunks": 1800,
+        "raw_html_mb": 23.1
+      },
+      {
+        "sector": "Energy_Utilities",
+        "companies": 5,
+        "filings": 10,
+        "chunks": 1800,
+        "raw_html_mb": 54.69
+      },
+      {
+        "sector": "Financials",
+        "companies": 5,
+        "filings": 10,
+        "chunks": 1800,
+        "raw_html_mb": 79.48
+      },
+      {
+        "sector": "Healthcare",
+        "companies": 5,
+        "filings": 10,
+        "chunks": 1800,
+        "raw_html_mb": 34.78
+      },
+      {
+        "sector": "Industrials_Telecom",
+        "companies": 5,
+        "filings": 10,
+        "chunks": 1800,
+        "raw_html_mb": 43.62
+      },
+      {
+        "sector": "Technology",
+        "companies": 5,
+        "filings": 10,
+        "chunks": 1800,
+        "raw_html_mb": 40.15
+      }
+    ]
+  },
+  "tuning": {
+    "tuned_rrf_k": 20,
+    "tuned_abstention_threshold": -3.5,
+    "abstention_sweep": [
+      {
+        "threshold": -3.5,
+        "abstention_precision": 0.5294,
+        "abstention_recall": 0.9,
+        "abstention_f1": 0.6667,
+        "false_abstention_rate": 0.1067
+      },
+      {
+        "threshold": -2.5,
+        "abstention_precision": 0.4865,
+        "abstention_recall": 0.9,
+        "abstention_f1": 0.6316,
+        "false_abstention_rate": 0.1267
+      },
+      {
+        "threshold": -1.5,
+        "abstention_precision": 0.4286,
+        "abstention_recall": 0.9,
+        "abstention_f1": 0.5806,
+        "false_abstention_rate": 0.16
+      },
+      {
+        "threshold": -0.5,
+        "abstention_precision": 0.3585,
+        "abstention_recall": 0.95,
+        "abstention_f1": 0.5205,
+        "false_abstention_rate": 0.2267
+      },
+      {
+        "threshold": 0.0,
+        "abstention_precision": 0.3519,
+        "abstention_recall": 0.95,
+        "abstention_f1": 0.5135,
+        "false_abstention_rate": 0.2333
+      },
+      {
+        "threshold": 0.5,
+        "abstention_precision": 0.3333,
+        "abstention_recall": 0.95,
+        "abstention_f1": 0.4935,
+        "false_abstention_rate": 0.2533
+      }
+    ]
+  },
+  "retrieval_ablation": {
+    "stages": [
+      {
+        "stage_key": "bm25",
+        "stage_label": "1. Okapi BM25",
+        "finqa_page_recall_10": 0.8935,
+        "finqa_page_mrr_10": 0.6983,
+        "finqa_page_ndcg_10": 0.7178,
+        "finqa_corpus_recall_10": 0.5605,
+        "finqa_corpus_mrr_10": 0.4695,
+        "sec_routed_recall_10": 0.1181,
+        "sec_routed_mrr_10": 0.0579,
+        "sec_global_recall_10": 0.0521,
+        "sec_global_mrr_10": 0.0217
+      },
+      {
+        "stage_key": "dense",
+        "stage_label": "2. Dense BGE-small (ONNX INT8)",
+        "finqa_page_recall_10": 0.9068,
+        "finqa_page_mrr_10": 0.6917,
+        "finqa_page_ndcg_10": 0.7157,
+        "finqa_corpus_recall_10": 0.5502,
+        "finqa_corpus_mrr_10": 0.4536,
+        "sec_routed_recall_10": 0.2361,
+        "sec_routed_mrr_10": 0.1529,
+        "sec_global_recall_10": 0.1597,
+        "sec_global_mrr_10": 0.1159
+      },
+      {
+        "stage_key": "hybrid_rrf",
+        "stage_label": "3. Hybrid BM25 + Dense (RRF)",
+        "finqa_page_recall_10": 0.9094,
+        "finqa_page_mrr_10": 0.7094,
+        "finqa_page_ndcg_10": 0.7294,
+        "finqa_corpus_recall_10": 0.6165,
+        "finqa_corpus_mrr_10": 0.5092,
+        "sec_routed_recall_10": 0.2153,
+        "sec_routed_mrr_10": 0.1066,
+        "sec_global_recall_10": 0.1319,
+        "sec_global_mrr_10": 0.0714
+      },
+      {
+        "stage_key": "hybrid_rerank",
+        "stage_label": "4. Champion: RRF + MiniLM Reranker",
+        "finqa_page_recall_10": 0.9022,
+        "finqa_page_mrr_10": 0.7078,
+        "finqa_page_ndcg_10": 0.726,
+        "finqa_corpus_recall_10": 0.6254,
+        "finqa_corpus_mrr_10": 0.5123,
+        "sec_routed_recall_10": 0.2101,
+        "sec_routed_mrr_10": 0.1307,
+        "sec_global_recall_10": 0.1458,
+        "sec_global_mrr_10": 0.1033
+      }
+    ],
+    "finqa_page_scoped": {
+      "bm25": {
+        "n_queries": 1140,
+        "recall_at_5": 0.7787,
+        "recall_at_10": 0.8935,
+        "hit_at_10": 0.9596,
+        "mrr_at_10": 0.6983,
+        "ndcg_at_10": 0.7178
+      },
+      "dense": {
+        "n_queries": 1140,
+        "recall_at_5": 0.7797,
+        "recall_at_10": 0.9068,
+        "hit_at_10": 0.9728,
+        "mrr_at_10": 0.6917,
+        "ndcg_at_10": 0.7157
+      },
+      "hybrid_rrf": {
+        "n_queries": 1140,
+        "recall_at_5": 0.7996,
+        "recall_at_10": 0.9094,
+        "hit_at_10": 0.9746,
+        "mrr_at_10": 0.7094,
+        "ndcg_at_10": 0.7294
+      },
+      "hybrid_rerank": {
+        "n_queries": 1140,
+        "recall_at_5": 0.7888,
+        "recall_at_10": 0.9022,
+        "hit_at_10": 0.9693,
+        "mrr_at_10": 0.7078,
+        "ndcg_at_10": 0.726
+      }
+    },
+    "finqa_corpus_wide": {
+      "bm25": {
+        "n_queries": 1140,
+        "recall_at_5": 0.4972,
+        "recall_at_10": 0.5605,
+        "hit_at_10": 0.6623,
+        "mrr_at_10": 0.4695,
+        "ndcg_at_10": 0.4582
+      },
+      "dense": {
+        "n_queries": 1140,
+        "recall_at_5": 0.4744,
+        "recall_at_10": 0.5502,
+        "hit_at_10": 0.6623,
+        "mrr_at_10": 0.4536,
+        "ndcg_at_10": 0.4421
+      },
+      "hybrid_rrf": {
+        "n_queries": 1140,
+        "recall_at_5": 0.5364,
+        "recall_at_10": 0.6165,
+        "hit_at_10": 0.7298,
+        "mrr_at_10": 0.5092,
+        "ndcg_at_10": 0.4983
+      },
+      "hybrid_rerank": {
+        "n_queries": 1140,
+        "recall_at_5": 0.545,
+        "recall_at_10": 0.6254,
+        "hit_at_10": 0.7447,
+        "mrr_at_10": 0.5123,
+        "ndcg_at_10": 0.5016
+      }
+    },
+    "finqa_stratified_evidence": [
+      {
+        "evidence_type": "hybrid_table_text",
+        "queries": 158,
+        "bm25_recall_10": 0.7833,
+        "dense_recall_10": 0.7846,
+        "rrf_recall_10": 0.7949,
+        "rerank_recall_10": 0.7862,
+        "rerank_mrr_10": 0.7557
+      },
+      {
+        "evidence_type": "table_only",
+        "queries": 699,
+        "bm25_recall_10": 0.9,
+        "dense_recall_10": 0.9179,
+        "rrf_recall_10": 0.9179,
+        "rerank_recall_10": 0.9078,
+        "rerank_mrr_10": 0.6012
+      },
+      {
+        "evidence_type": "text_only",
+        "queries": 283,
+        "bm25_recall_10": 0.9392,
+        "dense_recall_10": 0.9479,
+        "rrf_recall_10": 0.9523,
+        "rerank_recall_10": 0.9532,
+        "rerank_mrr_10": 0.9445
+      }
+    ],
+    "sec_xbrl_routed": {
+      "bm25": {
+        "n_queries": 288,
+        "recall_at_5": 0.0694,
+        "recall_at_10": 0.1181,
+        "hit_at_10": 0.1806,
+        "mrr_at_10": 0.0579,
+        "ndcg_at_10": 0.0633
+      },
+      "dense": {
+        "n_queries": 288,
+        "recall_at_5": 0.1458,
+        "recall_at_10": 0.2361,
+        "hit_at_10": 0.3299,
+        "mrr_at_10": 0.1529,
+        "ndcg_at_10": 0.1535
+      },
+      "hybrid_rrf": {
+        "n_queries": 288,
+        "recall_at_5": 0.1181,
+        "recall_at_10": 0.2153,
+        "hit_at_10": 0.316,
+        "mrr_at_10": 0.1066,
+        "ndcg_at_10": 0.1183
+      },
+      "hybrid_rerank": {
+        "n_queries": 288,
+        "recall_at_5": 0.1302,
+        "recall_at_10": 0.2101,
+        "hit_at_10": 0.3194,
+        "mrr_at_10": 0.1307,
+        "ndcg_at_10": 0.129
+      }
+    },
+    "sec_xbrl_global": {
+      "bm25": {
+        "n_queries": 288,
+        "recall_at_5": 0.033,
+        "recall_at_10": 0.0521,
+        "hit_at_10": 0.0799,
+        "mrr_at_10": 0.0217,
+        "ndcg_at_10": 0.0262
+      },
+      "dense": {
+        "n_queries": 288,
+        "recall_at_5": 0.1128,
+        "recall_at_10": 0.1597,
+        "hit_at_10": 0.2326,
+        "mrr_at_10": 0.1159,
+        "ndcg_at_10": 0.1108
+      },
+      "hybrid_rrf": {
+        "n_queries": 288,
+        "recall_at_5": 0.0816,
+        "recall_at_10": 0.1319,
+        "hit_at_10": 0.184,
+        "mrr_at_10": 0.0714,
+        "ndcg_at_10": 0.0762
+      },
+      "hybrid_rerank": {
+        "n_queries": 288,
+        "recall_at_5": 0.1024,
+        "recall_at_10": 0.1458,
+        "hit_at_10": 0.2118,
+        "mrr_at_10": 0.1033,
+        "ndcg_at_10": 0.0971
+      }
+    }
+  },
+  "grounding_and_faithfulness": {
+    "answerable_evaluated": 288,
+    "answered_count": 288,
+    "false_abstention_rate": 0.0,
+    "citation_precision": 1.0,
+    "citation_recall_gold": 0.1528,
+    "span_grounding_rate": 1.0,
+    "numeric_verification_rate": 0.9618,
+    "xbrl_numeric_match_rate": 0.0255,
+    "nli_faithful_prob_mean": 0.6112,
+    "nli_non_contradiction_rate": 0.5972,
+    "nli_contradiction_rate": 0.0382,
+    "abstention_probes_total": 40,
+    "abstention_true_positives": 31,
+    "abstention_precision": 1.0,
+    "abstention_recall": 0.775,
+    "abstention_f1": 0.8732
+  },
+  "cloud_bundle": {
+    "cloud_slice_chunks": 1500,
+    "preset_queries_count": 80,
+    "cloud_reranker_onnx_mb": 0.1744,
+    "cloud_reranker_onnx_parity_max_diff": 1.9e-06,
+    "cloud_reranker_train_samples": 3029,
+    "total_bundle_mb": 1.927,
+    "max_bundle_mb": 8.0
+  },
+  "benchmarking": {
+    "bi_encoder_quantization": {
+      "model_name": "BAAI/bge-small-en-v1.5",
+      "fp32_size_mb": 126.93,
+      "int8_size_mb": 32.24,
+      "size_reduction_pct": 74.6,
+      "fp32_p50_ms": 38.497,
+      "fp32_p95_ms": 59.753,
+      "int8_p50_ms": 37.599,
+      "int8_p95_ms": 58.419,
+      "p95_speedup": 1.02,
+      "fp32_batch_texts_per_sec": 89.0,
+      "int8_batch_texts_per_sec": 101.0,
+      "mean_cosine_parity": 0.9898,
+      "min_cosine_parity": 0.98677
+    },
+    "cross_encoder_quantization": {
+      "model_name": "cross-encoder/ms-marco-MiniLM-L-6-v2",
+      "pool_size": 25,
+      "fp32_size_mb": 86.8,
+      "int8_size_mb": 22.01,
+      "size_reduction_pct": 74.64,
+      "fp32_p50_ms": 1249.171,
+      "fp32_p95_ms": 1331.16,
+      "int8_p50_ms": 1004.233,
+      "int8_p95_ms": 1047.92,
+      "p95_speedup": 1.27,
+      "spearman_logit_corr": 0.99745,
+      "kendall_tau": 0.93689,
+      "top10_overlap_rate": 0.96
+    },
+    "faiss_ann": [
+      {
+        "index_type": "IndexFlatIP (Exact)",
+        "recall_at_10_vs_exact": 1.0,
+        "p50_ms": 2.643,
+        "p95_ms": 2.973,
+        "qps": 389.3,
+        "build_ms": 9.2,
+        "vectors": 10800
+      },
+      {
+        "index_type": "IndexHNSWFlat (M=32, ef=64)",
+        "recall_at_10_vs_exact": 0.9925,
+        "p50_ms": 0.176,
+        "p95_ms": 0.25,
+        "qps": 5494.5,
+        "build_ms": 691.4,
+        "vectors": 10800
+      },
+      {
+        "index_type": "IndexIVFFlat (nlist=64, nprobe=12)",
+        "recall_at_10_vs_exact": 0.9695,
+        "p50_ms": 0.461,
+        "p95_ms": 0.548,
+        "qps": 2159.8,
+        "build_ms": 104.6,
+        "vectors": 10800
+      }
+    ],
+    "e2e_stages": [
+      {
+        "stage_key": "bm25",
+        "stage_label": "Stage 1: Okapi BM25",
+        "p50_ms": 55.53,
+        "p95_ms": 64.642,
+        "p99_ms": 69.542,
+        "qps": 17.93,
+        "peak_traced_mb": 0.57
+      },
+      {
+        "stage_key": "dense",
+        "stage_label": "Stage 2: Dense BGE-small (ONNX INT8)",
+        "p50_ms": 11.243,
+        "p95_ms": 12.075,
+        "p99_ms": 12.495,
+        "qps": 89.09,
+        "peak_traced_mb": 0.55
+      },
+      {
+        "stage_key": "hybrid_rrf",
+        "stage_label": "Stage 3: Hybrid BM25 + Dense (RRF)",
+        "p50_ms": 78.297,
+        "p95_ms": 89.776,
+        "p99_ms": 91.648,
+        "qps": 12.9,
+        "peak_traced_mb": 0.58
+      },
+      {
+        "stage_key": "hybrid_rerank",
+        "stage_label": "Stage 4: RRF + MiniLM Cross-Encoder (INT8)",
+        "p50_ms": 1090.717,
+        "p95_ms": 1153.912,
+        "p99_ms": 1196.89,
+        "qps": 0.92,
+        "peak_traced_mb": 0.58
+      },
+      {
+        "stage_key": "cloud_lean_live",
+        "stage_label": "Cloud Lean Engine (BM25 + SVD + ONNX LGBM)",
+        "p50_ms": 15.341,
+        "p95_ms": 18.059,
+        "p99_ms": 18.251,
+        "qps": 66.17,
+        "peak_traced_mb": 12.4
+      }
+    ],
+    "token_budget": {
+      "est_full_10k_tokens": 160676,
+      "top5_grounded_tokens": 607,
+      "context_token_reduction_pct": 99.62,
+      "compression_ratio_x": 264.7
+    },
+    "offline_online_parity": {
+      "pairs_checked": 100,
+      "feature_vector_max_abs_diff": 0.0,
+      "bm25_tokenizer_max_abs_diff": 0.0,
+      "rrf_fusion_max_abs_diff": 0.0,
+      "onnx_reranker_determinism_diff": 0.0,
+      "sla_full_e2e_target_ms": 120.0,
+      "sla_cloud_target_ms": 25.0
+    }
+  },
+  "drift_audit": {
+    "prior_chunks": 5400,
+    "latest_chunks": 5400,
+    "psi_alerts": 0,
+    "max_psi": 0.0025,
+    "top500_vocab_jaccard": 0.9157,
+    "top500_vocab_turnover_pct": 4.4,
+    "prior_fy_recall_10": 0.2077,
+    "latest_fy_recall_10": 0.2169,
+    "feature_psi": [
+      {
+        "feature": "token_count",
+        "prior_mean": 121.088,
+        "latest_mean": 121.7748,
+        "psi": 0.00203,
+        "ks_stat": 0.012,
+        "ks_pvalue": 0.8289,
+        "status": "STABLE"
+      },
+      {
+        "feature": "char_count",
+        "prior_mean": 927.6256,
+        "latest_mean": 931.3419,
+        "psi": 0.00183,
+        "ks_stat": 0.012,
+        "ks_pvalue": 0.8289,
+        "status": "STABLE"
+      },
+      {
+        "feature": "numeric_density",
+        "prior_mean": 0.1996,
+        "latest_mean": 0.2018,
+        "psi": 0.0025,
+        "ks_stat": 0.0117,
+        "ks_pvalue": 0.856,
+        "status": "STABLE"
+      },
+      {
+        "feature": "table_chunk_indicator",
+        "prior_mean": 0.5917,
+        "latest_mean": 0.5915,
+        "psi": 0.0,
+        "ks_stat": 0.0002,
+        "ks_pvalue": 1.0,
+        "status": "STABLE"
+      },
+      {
+        "feature": "currency_mentions",
+        "prior_mean": 2.3798,
+        "latest_mean": 2.4176,
+        "psi": 0.00022,
+        "ks_stat": 0.0072,
+        "ks_pvalue": 0.999,
+        "status": "STABLE"
+      },
+      {
+        "feature": "percent_mentions",
+        "prior_mean": 0.848,
+        "latest_mean": 0.9335,
+        "psi": 0.0011,
+        "ks_stat": 0.0107,
+        "ks_pvalue": 0.9145,
+        "status": "STABLE"
+      },
+      {
+        "feature": "lexical_diversity",
+        "prior_mean": 0.6852,
+        "latest_mean": 0.6836,
+        "psi": 0.00138,
+        "ks_stat": 0.0111,
+        "ks_pvalue": 0.8928,
+        "status": "STABLE"
+      },
+      {
+        "feature": "avg_sentence_tokens",
+        "prior_mean": 41.1749,
+        "latest_mean": 41.6581,
+        "psi": 0.00163,
+        "ks_stat": 0.0106,
+        "ks_pvalue": 0.9244,
+        "status": "STABLE"
+      }
+    ],
+    "sector_embedding_drift": [
+      {
+        "sector": "Consumer",
+        "prior_chunks": 900,
+        "latest_chunks": 900,
+        "centroid_cosine_sim": 0.99878,
+        "centroid_cosine_dist": 0.00122
+      },
+      {
+        "sector": "Energy_Utilities",
+        "prior_chunks": 900,
+        "latest_chunks": 900,
+        "centroid_cosine_sim": 0.99721,
+        "centroid_cosine_dist": 0.00279
+      },
+      {
+        "sector": "Financials",
+        "prior_chunks": 900,
+        "latest_chunks": 900,
+        "centroid_cosine_sim": 0.99828,
+        "centroid_cosine_dist": 0.00172
+      },
+      {
+        "sector": "Healthcare",
+        "prior_chunks": 900,
+        "latest_chunks": 900,
+        "centroid_cosine_sim": 0.99744,
+        "centroid_cosine_dist": 0.00256
+      },
+      {
+        "sector": "Industrials_Telecom",
+        "prior_chunks": 900,
+        "latest_chunks": 900,
+        "centroid_cosine_sim": 0.99692,
+        "centroid_cosine_dist": 0.00308
+      },
+      {
+        "sector": "Technology",
+        "prior_chunks": 900,
+        "latest_chunks": 900,
+        "centroid_cosine_sim": 0.99873,
+        "centroid_cosine_dist": 0.00127
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+# Minimalist GitHub Light / Dark Streamlit theme aligned with repository docs
+
+[theme]
+font = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+headingFont = "'Inter':https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap"
+codeFont = "'JetBrains Mono':https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap"
+baseFontSize = 14
+baseRadius = "small"
+buttonRadius = "small"
+showWidgetBorder = true
+showSidebarBorder = true
+paddingTop = "1.25rem"
+paddingBottom = "3rem"
+metricValueFontSize = "1.85rem"
+metricValueFontWeight = 600
+
+[theme.light]
+primaryColor = "#0969DA"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F6F8FA"
+textColor = "#1F2328"
+linkColor = "#0969DA"
+borderColor = "#D0D7DE"
+codeBackgroundColor = "#F6F8FA"
+codeTextColor = "#1F2328"
+dataframeHeaderBackgroundColor = "#F6F8FA"
+dataframeHeaderTextColor = "#1F2328"
+dataframeBorderColor = "#D0D7DE"
+chartCategoricalColors = ["#2B7BBA", "#27AE60", "#E67E22", "#D9534F", "#95A5A6", "#6E7781"]
+
+[theme.light.sidebar]
+backgroundColor = "#F6F8FA"
+secondaryBackgroundColor = "#EAECEF"
+textColor = "#1F2328"
+borderColor = "#D0D7DE"
+primaryColor = "#0969DA"
+
+[theme.dark]
+primaryColor = "#1F6FEB"
+backgroundColor = "#0D1117"
+secondaryBackgroundColor = "#161B22"
+textColor = "#E6EDF3"
+linkColor = "#58A6FF"
+borderColor = "#30363D"
+codeBackgroundColor = "#161B22"
+codeTextColor = "#E6EDF3"
+dataframeHeaderBackgroundColor = "#161B22"
+dataframeHeaderTextColor = "#E6EDF3"
+dataframeBorderColor = "#30363D"
+chartCategoricalColors = ["#58A6FF", "#3FB950", "#D29922", "#F85149", "#8B949E", "#A371F7"]
+
+[theme.dark.sidebar]
+backgroundColor = "#161B22"
+secondaryBackgroundColor = "#21262D"
+textColor = "#E6EDF3"
+borderColor = "#30363D"
+primaryColor = "#1F6FEB"

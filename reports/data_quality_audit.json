@@ -1,0 +1,83 @@
+{
+  "pandera_schemas_passed": 3,
+  "sec_10k": {
+    "total_filings": 60,
+    "unique_tickers": 30,
+    "total_chunks": 10800,
+    "table_chunks": 6389,
+    "text_chunks": 4411,
+    "missing_table_headers": 0,
+    "total_tokens": 1311459,
+    "avg_tokens_per_chunk": 121.43,
+    "total_raw_html_mb": 275.82
+  },
+  "finqa": {
+    "total_chunks": 20363,
+    "table_chunks": 3770,
+    "text_chunks": 16593,
+    "missing_table_headers": 0,
+    "unique_pages": 679,
+    "total_tokens": 659210,
+    "dev_queries": 881,
+    "test_queries": 1140,
+    "overlapping_query_ids": 0,
+    "overlapping_doc_ids": 0,
+    "orphan_gold_queries": 0
+  },
+  "sec_xbrl_qa": {
+    "total_queries": 288,
+    "orphan_gold_queries": 0,
+    "by_query_type": {
+      "point_fact": 237,
+      "derived_ratio": 29,
+      "cross_filing_yoy": 22
+    }
+  },
+  "abstention_probes": {
+    "total_queries": 60
+  },
+  "sectors": [
+    {
+      "sector": "Consumer",
+      "companies": 5,
+      "filings": 10,
+      "chunks": 1800,
+      "raw_html_mb": 23.1
+    },
+    {
+      "sector": "Energy_Utilities",
+      "companies": 5,
+      "filings": 10,
+      "chunks": 1800,
+      "raw_html_mb": 54.69
+    },
+    {
+      "sector": "Financials",
+      "companies": 5,
+      "filings": 10,
+      "chunks": 1800,
+      "raw_html_mb": 79.48
+    },
+    {
+      "sector": "Healthcare",
+      "companies": 5,
+      "filings": 10,
+      "chunks": 1800,
+      "raw_html_mb": 34.78
+    },
+    {
+      "sector": "Industrials_Telecom",
+      "companies": 5,
+      "filings": 10,
+      "chunks": 1800,
+      "raw_html_mb": 43.62
+    },
+    {
+      "sector": "Technology",
+      "companies": 5,
+      "filings": 10,
+      "chunks": 1800,
+      "raw_html_mb": 40.15
+    }
+  ]
+}

@@ -1,0 +1,66 @@
+project:
+  name: "Hybrid RAG Financial Copilot"
+  slug: "hybrid-rag-financial-copilot"
+  version: "0.1.0"
+  random_seed: 42
+
+data:
+  sec_user_agent: "HybridRAGFinancialCopilot muzhoffar@proton.me"
+  sec_rate_limit_sec: 0.18
+  filings_per_ticker: 2
+  max_chunks_per_filing: 180
+  chunk_target_words: 220
+  chunk_overlap_words: 40
+  min_chunk_words: 28
+  sectors:
+    Technology: ["AAPL", "MSFT", "NVDA", "ORCL", "ADBE"]
+    Financials: ["JPM", "BAC", "GS", "V", "MA"]
+    Healthcare: ["UNH", "JNJ", "LLY", "ABBV", "MRK"]
+    Consumer: ["AMZN", "WMT", "PG", "KO", "COST"]
+    Energy_Utilities: ["XOM", "CVX", "COP", "NEE", "SLB"]
+    Industrials_Telecom: ["CAT", "HON", "GE", "UPS", "TMUS"]
+  cik_overrides:
+    XOM: ["0000034088", "EXXON MOBIL CORP"]
+  finqa:
+    dev_url: "https://raw.githubusercontent.com/czyssrs/FinQA/main/dataset/dev.json"
+    test_url: "https://raw.githubusercontent.com/czyssrs/FinQA/main/dataset/test.json"
+
+models:
+  bi_encoder_repo: "BAAI/bge-small-en-v1.5"
+  bi_encoder_onnx_file: "onnx/model.onnx"
+  bi_encoder_dim: 384
+  bi_encoder_max_len: 160
+  cross_encoder_repo: "cross-encoder/ms-marco-MiniLM-L-6-v2"
+  cross_encoder_onnx_file: "onnx/model.onnx"
+  cross_encoder_max_len: 224
+  nli_repo: "Xenova/nli-deberta-v3-xsmall"
+  nli_onnx_file: "onnx/model_quantized.onnx"
+  nli_max_len: 256
+  encode_batch_size: 32
+
+retrieval:
+  top_k_bm25: 60
+  top_k_dense: 60
+  rrf_k_candidates: [20, 40, 60, 80]
+  default_rrf_k: 40
+  rerank_pool_size: 16
+  final_top_k: 5
+  faiss_hnsw_m: 32
+  faiss_hnsw_ef_construction: 80
+  faiss_hnsw_ef_search: 64
+  faiss_ivf_nlist: 64
+  faiss_ivf_nprobe: 12
+
+grounding:
+  abstention_threshold_candidates: [-3.5, -2.5, -1.5, -0.5, 0.0, 0.5]
+  default_abstention_threshold: -1.5
+  min_lexical_overlap_for_answer: 0.12
+
+serving:
+  max_cloud_bundle_mb: 8.0
+  cloud_svd_dim: 128
+  cloud_slice_chunks: 1500
+  preset_query_count: 80
+  sla_full_e2e_p95_ms: 120.0
+  sla_cloud_p95_ms: 25.0
+  api_max_batch_size: 32

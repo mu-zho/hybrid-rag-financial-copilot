@@ -1,0 +1,9 @@
+streamlit>=1.57.0
+pandas>=2.2.0,<3.0.0
+numpy>=1.26.4,<2.2.0
+pyarrow>=17.0.0
+pyyaml>=6.0.2
+faiss-cpu>=1.8.0
+onnxruntime>=1.18.0
+rank-bm25>=0.2.2
+tzdata>=2024.1
