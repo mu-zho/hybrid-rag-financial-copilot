@@ -123,7 +123,7 @@ hybrid-rag-financial-copilot/
 │   ├── monitoring/drift_audit.py             # Prior-FY vs Latest-FY PSI, KS, vocab & embedding drift
 │   ├── reporting/build_figures.py            # Matplotlib chart builder
 │   └── utils/config.py                       # YAML config & atomic JSON helpers
-├── tests/                                    # 30 automated tests (contracts, anti-leakage, ONNX, API, UI)
+├── tests/                                    # 32 automated tests (contracts, anti-leakage, ONNX, API, UI)
 ├── Dockerfile
 ├── docker-compose.yml
 ├── Makefile
@@ -138,7 +138,7 @@ hybrid-rag-financial-copilot/
 Prerequisites: Python 3.12, `uv`, and Docker (optional).
 
 ```bash
-# 1. Install dependencies and run lint + all 30 automated tests
+# 1. Install dependencies and run lint + all 32 automated tests
 uv sync --all-groups
 uv run ruff check .
 uv run pytest -v

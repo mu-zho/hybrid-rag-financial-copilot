@@ -179,3 +179,50 @@ def test_verify_answer_grounding_flags_ungrounded_numbers() -> None:
     stripped = _strip_structural_tokens("Grounded metric: $416,161.0M [SEC_AAPL_2025_0015] in Form 10-K Item 8.")
     assert "SEC_AAPL_2025_0015" not in stripped
     assert "416,161.0M" in stripped
+
+
+def test_apple_preset_revenue_extracts_exact_416161m_without_item8_leak() -> None:
+    engine = HybridRagServingEngine(PROJECT_ROOT / "app" / "data", prefer_full_onnx=False)
+    aapl_rev = next(p for p in engine.presets if p["preset_id"] == "SEC_00")
+    res = engine.query(
+        question=aapl_rev["question"],
+        ticker="AAPL",
+        stage="hybrid_rerank",
+        top_k=5,
+        use_preset_cache=True,
+    )
+    assert res["abstained"] is False
+    assert res["computed_display"] == "$416,161.0M"
+    assert res["citation_precision"] == 1.0
+    assert res["numeric_verified"] is True
+    assert "| - |" not in res["answer"]
+    assert all("Item 8" not in cit["snippet"] for cit in res["citations"])
+
+
+def test_percentage_row_never_formatted_as_dollar_millions() -> None:
+    chunks = [
+        {
+            "chunk_id": "SEC_AAPL_2026_0011",
+            "doc_id": "AAPL_FY2026",
+            "ticker": "AAPL",
+            "fiscal_year": 2026,
+            "section": "Item 7 (MD&A)",
+            "chunk_type": "table",
+            "unit_scale": "reported units",
+            "rerank_score": 0.4,
+            "text": (
+                "[AAPL FY2026 | Item 7 (MD&A) | Operating Expenses | reported units]\n"
+                "| Percentage of total net sales | 10 | % | 8 | % | 8 | % | - | - |"
+            ),
+        }
+    ]
+    res = synthesize_grounded_answer(
+        question="What percentage of total net sales were operating expenses?",
+        chunks=chunks,
+        abstention_threshold=-3.5,
+        explicit_ticker="AAPL",
+    )
+    assert res["abstained"] is False
+    assert res["computed_display"] == "10%"
+    assert "$10.0M" not in res["answer"]
+    assert "| - |" not in res["citations"][0]["snippet"]

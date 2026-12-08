@@ -15,14 +15,18 @@ if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
 import src.inference.engine as _engine_mod  # noqa: E402
+import src.models.grounding as _grounding_mod  # noqa: E402
 import src.utils.config as _cfg_mod  # noqa: E402
 
 if not hasattr(_engine_mod, "HybridRagServingEngine"):
     _engine_mod = importlib.reload(_engine_mod)
+if not hasattr(_grounding_mod, "format_chunk_excerpt"):
+    _grounding_mod = importlib.reload(_grounding_mod)
 if not hasattr(_cfg_mod, "load_json_file"):
     _cfg_mod = importlib.reload(_cfg_mod)
 
 HybridRagServingEngine = _engine_mod.HybridRagServingEngine
+format_chunk_excerpt = _grounding_mod.format_chunk_excerpt
 load_json_file = _cfg_mod.load_json_file
 
 st.set_page_config(
@@ -277,7 +281,7 @@ def _render_tab_playground(engine: HybridRagServingEngine, default_tau: float) -
             with c1:
                 question = st.text_input(
                     "Ask a financial question across indexed 10-K filings",
-                    value="What was Apple AAPL total net sales and operating income in FY2024?",
+                    value="What was Apple AAPL total net sales and operating income in FY2025?",
                     placeholder="Enter a SEC 10-K question or out-of-scope probe...",
                     key="custom_question_input",
                 )
@@ -365,7 +369,12 @@ def _render_tab_playground(engine: HybridRagServingEngine, default_tau: float) -
     else:
         with st.container(border=True):
             st.markdown("**Synthesized grounded response**")
-            st.markdown(res["answer"])
+            if res["computed_display"]:
+                st.markdown(f"**Grounded metric:** `{res['computed_display']}`")
+            for cit in res["citations"][:3]:
+                st.markdown(
+                    f"- **[{cit['ticker']} FY{cit['fiscal_year']} | {cit['section']} | `{cit['chunk_id']}`]** {cit['snippet']}"
+                )
             if gold_note:
                 st.caption(f"Reference benchmark answer: {gold_note}")
 
@@ -384,7 +393,7 @@ def _render_tab_playground(engine: HybridRagServingEngine, default_tau: float) -
                 "Type": ch["chunk_type"],
                 "Section": ch["section"],
                 "Score": round(float(ch.get("rerank_score", ch.get("score", 0.0))), 4),
-                "Excerpt": ch["text"][:220].replace("\n", " "),
+                "Excerpt": format_chunk_excerpt(ch["text"], max_chars=200),
             }
             for i, ch in enumerate(res["retrieved_chunks"])
         ]
